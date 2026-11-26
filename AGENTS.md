@@ -8,5 +8,7 @@
 - Use the dependencies already in the project before writing a custom implementation or adding packages. Do not assume a library lacks a capability without checking its documentation and types.
 - Make architectural decisions for the long term. Do not accept a temporary workaround that is intended to be replaced later.
 - Add tests only when they protect meaningful behavior, edge cases, or known failures. Do not add tests just because code changed. Tests must not merely repeat the implementation, assert changed constants, or copy production logic into mocks. Use existing tests and relevant checks when a new test adds no distinct regression coverage.
-- Only report to me in ASD-STE100 Simplified Technical English.
-- My interactive shell is fish 4. Write every command I will paste or run myself in fish syntax: `env VAR=x cmd` or `set -x VAR x` (not `VAR=x cmd` or `export`), no heredocs. Put each command in its own code block.
+- Fix the root cause. Do not add after-the-fact checks, AI judges, or retry loops that hide it. Safety limits are not band-aids.
+- Use plain names and words that say what a thing does, not industry jargon.
+- When an action is blocked (limits, credits, permissions), show an inline message with the numbers and the next step, not only a toast or a disabled button.
+- In interfaces, say less. Do not repeat information that is already on screen.
