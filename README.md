@@ -1,0 +1,31 @@
+# stack
+
+My AI agent setup: global rules and the skills I wrote, symlinked into Claude Code and Codex. Terminal config is in [dotfiles](https://github.com/enesgules/dotfiles).
+
+    git clone https://github.com/enesgules/stack ~/stack && ~/stack/install.sh
+
+- `AGENTS.md` — global rules, linked as `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`
+- `skills/` — skills I wrote. Third-party skills (also the Context7 ones from `upstash/context7`) are listed in `skill-lock.json` and installed again by `install.sh`. Add one with `npx skills add <owner/repo> -g -a claude-code codex -s <skill>`
+- `skills/optimise-api-calls/` — finds the waterfall in a slow route's external and internal API calls (serial awaits, serial pages, duplicate lookups, per-request clients), fixes it, and proves the speed-up with `scripts/compare.mjs` (alternating before and after runs that must return the same result).
+- `skills/x-post-drafting/` — drafts X posts for developers and indie builders (value, build-in-public, launch, thread). The agent does not publish.
+- `skills/review-council/` — a review panel. It picks the seats for a diff, runs them as parallel sub-agents, checks their findings, and gives one ranked verdict. Seats: `review-theo` (product and merge gate), `review-mitchellh` (architecture and correctness), `review-dax` (scope and TypeScript style), `review-blow` (directness), `review-tsoding` (dependencies and build), `review-poteto` (React rules, type design, tests), `review-yagiz` (performance), `review-filippo` (security), `review-evilrabbit` (visual design), `review-benji` (flow and orientation), and Emil Kowalski's own `review-animations` (motion). Each seat is a lens built from that person's public reviews and writing (researched October and November 2026), not the person. The sources are in each seat's `references/research.md`. Only the council loads on its own. Call a single seat by name, for example `/review-filippo`.
+- `install-cloud-skills.sh` — installs a focused set of these and third-party skills in Codex Cloud. Run it from the cloud environment's install script after checking out this repository.
+
+## Install one skill
+
+`optimise-github-actions` measures what each GitHub Actions job bills and how long CI takes, then cuts the waste and keeps the checks that matter.
+
+    npx skills add enesgules/stack --skill optimise-github-actions
+
+`optimise-api-calls` measures a slow route's external and internal API calls, shortens the critical path and times the old and new code against the real services.
+
+    npx skills add enesgules/stack --skill optimise-api-calls
+
+`x-post-drafting` drafts X posts (value, build-in-public, launch, thread) in 2 or 3 checked variants. It does not publish.
+
+    npx skills add enesgules/stack --skill x-post-drafting
+
+`review-council` and its seats review a diff, branch, or PR from eleven expert lenses and give one verdict. Install all seats with the council:
+
+    npx skills add enesgules/stack --skill review-council review-theo review-mitchellh review-dax review-blow review-tsoding review-poteto review-yagiz review-filippo review-evilrabbit review-benji
+    npx skills add emilkowalski/skills --skill review-animations
