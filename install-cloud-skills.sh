@@ -6,7 +6,6 @@ npx -y skills add enesgules/stack -g -y -a codex -s optimise-github-actions x-po
 npx -y skills add cursor/plugins -g -y -a codex -s typescript-best-practices unslop
 npx -y skills add vercel-labs/agent-skills -g -y -a codex -s vercel-react-best-practices
 npx -y skills add supabase/agent-skills -g -y -a codex -s supabase-postgres-best-practices
-npx -y skills add upstash/context7 -g -y -a codex -s context7-mcp find-docs
 npx -y skills add mattpocock/skills -g -y -a codex -s code-review
 npx -y skills add michaelshimeles/skills -g -y -a codex -s new-feature
 npx -y skills add dmmulroy/skills -g -y -a codex -s coding-standards
