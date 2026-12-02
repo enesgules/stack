@@ -1,0 +1,30 @@
+# Stage, props and motion
+
+## Everything is pixels
+
+Props, effects and the brand logo are pixel art on the same look as Clawd: a phone is a 15 x 27 block with two-pixel rounded corners, a highlight on its top and left edges, a shade on its right and bottom, and side buttons. Its screen content (icons, rows, buttons, a success badge) is drawn in screen pixels too. Redraw a logo as pixel art rather than scaling the vector: a monospace 5 x 7 pixel font for the wordmark, the logo's own colors, keep heavier strokes heavier (see `example/src/LimrunLogo.tsx`). Get the current logo from the live site, not from a redesign in progress. The one smooth element allowed is a soft blurred glow behind a lit screen, in the screen's color.
+
+## Two clocks
+
+- **Clawd moves on a 12fps pixel clock**: `Math.floor(frame / 2.5) * 2.5`. Positions and poses change only on its ticks. This is what makes it feel hand-animated.
+- **Objects and UI move at 30fps but snap to whole pixels** (`Math.round`). A falling phone at 12fps looks broken; at 30fps snapped it looks right.
+
+## Rules that make it feel alive
+
+- **Anticipation before every action.** A shadow grows on the ground before something falls; the arm pulls back one tick before a tap; Clawd squashes one tick before a hop.
+- **Squash and stretch on contact.** Hops: squash, stretch on take-off, `air`, squash on landing. A landed prop squashes one pixel and rebounds one.
+- **Impact sells weight.** On a heavy landing: four pixel dust puffs moving out and fading, and a one-pixel camera jolt (`[1, -1, 1, 0]` over four frames).
+- **Every tap has a visible result.** Pressed state on the target, a few white spark pixels at the fingertip, then the change (screen wakes with a white flash; an app grows out of its icon; a progress bar fills).
+- **Stagger reveals.** Icons pop one after another, 1.5 frames apart, each as a single pixel, then full size one pixel high, then settled. App rows slide up one pixel, two frames apart.
+- **Spend delight on the payoff.** The success moment gets the confetti (pixel ribbons that flip between 2 x 1 and 1 x 2 as they tumble, under gravity), happy eyes, raised arm, two hops and a heart.
+- **Eyes tell the story.** Look up while something falls; blink in pauses; go happy at the payoff.
+
+## Curves
+
+UI that enters or grows (the app zoom, a badge): strong ease-out `Easing.bezier(0.23, 1, 0.32, 1)`. Pops with a little overshoot: `Easing.bezier(0.34, 1.56, 0.64, 1)`. Falling objects: ease-in, because gravity accelerates. Constant motion (progress fill): linear.
+
+## Framing and loop
+
+- Keep every pose, including hops and the startle jump, inside the `viewBox`; render the extremes to check.
+- The first frame is the preview on X, so Clawd and the logo must be on screen at frame 0. Keep the logo static, centered under the scene.
+- End with a fade of the scene to the background color over the last 18 frames, so the replay loops cleanly. The logo stays.
