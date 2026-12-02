@@ -12,3 +12,8 @@
 - Use plain names and words that say what a thing does, not industry jargon.
 - When an action is blocked (limits, credits, permissions), show an inline message with the numbers and the next step, not only a toast or a disabled button.
 - In interfaces, say less. Do not repeat information that is already on screen.
+
+# Pull requests
+
+- After opening a pull request, turn on Auto-fix for it without asking, where the app offers it.
+- Then review the pull request with these four skills: /code-review, /thermo-nuclear-code-quality-review, /review-council and /simplify. Fix the findings that hold up after checking them, then verify, commit and push.
