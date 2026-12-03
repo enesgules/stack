@@ -26,6 +26,8 @@ Check by eye, not by reasoning about code: render the whole sequence once and ti
     npx remotion render <Comp> /tmp/seq --sequence --image-format=png
     python3 <skill>/scripts/contact-sheet.py /tmp/sheet.png --cols 6 --scale 3 /tmp/seq/element-0{10,40,72}.png ...
 
+Render one at a time: two renders of the same project at once crash Remotion's bundler cache ("State lock mismatch").
+
 Pick one frame per beat plus every transition (landing, each tap, the payoff). Done when every beat reads in its still, nothing clips the frame edge, and no sprite overlaps another by accident.
 
 ## 4. Polish
