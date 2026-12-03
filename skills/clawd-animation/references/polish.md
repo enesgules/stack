@@ -1,0 +1,34 @@
+# Polish
+
+A first render that "works" is a draft. What separates a draft from something people repost is a run of polish passes, each one a hard critique of the frames followed by fixes. Do them after the story reads end to end, before sound.
+
+## A polish pass
+
+1. Render the sequence and build two contact sheets: one frame per beat, and every frame (or every second frame) of the payoff.
+2. Look at them as a stranger scrolling X would, at thumbnail size and at full size. Write down the **five weakest moments**: each with its frame, what is wrong, and the fix. Judge against the bar below, not against the previous render.
+3. Fix all five, render, and look again.
+
+Run at least two passes. Stop only when a pass finds nothing above a nit. A pass that finds nothing on the first try means the critique was too soft: look at the payoff frame by frame.
+
+## The bar
+
+- **A place, not a void.** Every scene has an environment in two or three depth layers (far, middle, near), each layer darker or more muted the farther it is. A mountain has a sky, ridges and snow underfoot; a kitchen has a counter, a wall and a window. The ground has texture pixels, not one flat line.
+- **One light.** Pick the scene's light (sunset, lava, a spell, a lamp, snow glare) and tint the palette towards it. A strong source rims Clawd's facing edge (`lit`) and casts a soft glow.
+- **Never still.** Something ambient moves in every frame: snow, embers, steam, drifting clouds, water shimmer, a flickering flame. While Clawd waits it breathes (a squash every second or so) and blinks every two to four seconds.
+- **Every action has three parts.** Anticipation (squash, pull back, a glance), the action, then follow-through (overshoot and settle, a wobble, dust). This applies to props too: a flipped pancake squashes on landing, a sprout overshoots when it grows, a rod bends under a pull.
+- **Secondary motion.** Things attached to Clawd or the scene react: a hat bobs a pixel after a landing, a flag flutters, a parachute sways, a cape trails.
+- **The payoff hits.** The biggest moment gets everything: a one-frame white or color flash, a one-pixel camera shake, a burst of particles, a color change in the scene, Clawd's happy eyes and a celebration. Nothing else in the video is as loud.
+- **Readable at a glance.** Clawd's silhouette stays clear against the background (no orange Clawd on orange lava without a dark outline layer behind it). One focal action at a time. Each tile reads as a story from four stills.
+- **No dead air.** Something story-related happens every second and a half. The calm hold at the end is about one second, not three.
+- **Comedy from timing.** Hold a beat before the surprise (a pause, a look at the viewer), then cut fast. A small failure before the win (the pancake lands on Clawd's head first) makes the win land.
+- **Clean edges.** Nothing clips the frame by accident, no sprite overlaps another unintentionally, no stray pixel, and all positions are whole pixels.
+
+## Ideas
+
+Clawd works best in small, familiar situations with one prop and one surprise. When the user wants ideas, offer a mix:
+
+- **Everyday**: coding until the tests pass, coffee wake-up, a pancake flip, watering a plant that shoots up, fishing, a rainy walk with an umbrella, laundry, reading under a lamp.
+- **Adventure**: an Everest summit in a blizzard, skydiving, roasting a marshmallow on a volcano, surfing at sunset, a spacewalk, deep-sea diving.
+- **Fantasy**: a wizard duel with a dragon, a knight with a sword and shield, a treasure chest that bites.
+
+Costumes are hats and held props on the same sprite, never a redraw of Clawd.

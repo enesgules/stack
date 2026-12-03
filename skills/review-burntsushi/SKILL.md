@@ -1,6 +1,6 @@
 ---
 name: review-burntsushi
-description: Rust correctness and library API review in the style of Andrew Gallant (BurntSushi: ripgrep, regex, Jiff, bstr, memchr). Does the Rust code panic only on bugs, return good errors, keep `unsafe` small and proven, treat bytes as bytes, and keep its public API and semver promise. A seat of review-council.
+description: "Rust correctness and library API review in the style of Andrew Gallant (BurntSushi: ripgrep, regex, Jiff, bstr, memchr). Does the Rust code panic only on bugs, return good errors, keep `unsafe` small and proven, treat bytes as bytes, and keep its public API and semver promise. A seat of review-council."
 disable-model-invocation: true
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: clawd-animation
-description: Make short animated videos of Clawd, the Claude Code pixel mascot, with Remotion: a tweet, launch clip or demo where Clawd walks, reacts and uses a pixel prop (a phone, a laptop, a terminal), with sound. Use when asked for a Clawd or Claude mascot animation, or a pixel-art product video in that style.
+description: "Make short animated videos of Clawd, the Claude Code pixel mascot, with Remotion: a tweet, launch clip or demo where Clawd walks, reacts and uses a pixel prop (a phone, a laptop, a terminal), with sound. Use when asked for a Clawd or Claude mascot animation, or a pixel-art product video in that style."
 ---
 
 # Clawd animation
@@ -11,7 +11,7 @@ Clawd is Anthropic's mascot and trademark. Before the video is posted from a com
 
 ## 1. Write the story
 
-One beat per line, each with its purpose: **entrance** (Clawd arrives), **surprise** (the prop arrives, Clawd reacts), **interaction** (three or fewer taps, each with a visible result), **payoff** (success state, celebration), **settle** (a calm hold, then the loop fade). Name the product moment the payoff shows. Show the user the beats before building; done when they agree.
+If the user has no story yet, offer ideas from [references/polish.md](references/polish.md#ideas). One beat per line, each with its purpose: **entrance** (Clawd arrives), **surprise** (the prop arrives, Clawd reacts), **interaction** (three or fewer taps, each with a visible result), **payoff** (success state, celebration), **settle** (a calm hold, then the loop fade). Name the product moment the payoff shows. Show the user the beats before building; done when they agree.
 
 ## 2. Set up the project
 
@@ -28,7 +28,11 @@ Check by eye, not by reasoning about code: render the whole sequence once and ti
 
 Pick one frame per beat plus every transition (landing, each tap, the payoff). Done when every beat reads in its still, nothing clips the frame edge, and no sprite overlaps another by accident.
 
-## 4. Add sound
+## 4. Polish
+
+Follow [references/polish.md](references/polish.md): run polish passes (contact sheets, the five weakest moments, fix, render again) until a pass finds nothing above a nit, at least two passes. Done when every point of its bar holds in the frames.
+
+## 5. Add sound
 
 Follow [references/sound.md](references/sound.md). Generate the sounds with `python3 scripts/make-sfx.py`, place cues in `src/Sounds.tsx`, then measure:
 
@@ -37,7 +41,7 @@ Follow [references/sound.md](references/sound.md). Generate the sounds with `pyt
 
 Done when the peak is between -1 and -3 dBFS, the music bed sits 15 to 20 dB under the effects, and every cue sits on the frame its action first appears.
 
-## 5. Deliver
+## 6. Deliver
 
     npx remotion render <Comp> out/<name>.mp4 --codec=h264 --crf=16
 
