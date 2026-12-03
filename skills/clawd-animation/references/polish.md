@@ -5,19 +5,21 @@ A first render that "works" is a draft. What separates a draft from something pe
 ## A polish pass
 
 1. Render the sequence and build two contact sheets: one frame per beat, and every frame (or every second frame) of the payoff.
-2. Look at them as a stranger scrolling X would, at thumbnail size and at full size. Write down the **five weakest moments**: each with its frame, what is wrong, and the fix. Judge against the bar below, not against the previous render.
+2. Look at them as a stranger scrolling X would, at thumbnail size and at full size. Go **section by section**: the background, each layer, Clawd, every prop and creature, every effect, every beat, the sound. Write down the **five weakest moments**: each with its frame, what is wrong, and the fix. Judge against the bar below, not against the previous render.
 3. Fix all five, render, and look again.
 
 Run at least two passes. Stop only when a pass finds nothing above a nit. A pass that finds nothing on the first try means the critique was too soft: look at the payoff frame by frame.
 
 ## The bar
 
+- **Room to act.** Size the canvas for the story: Clawd (16 wide) should take a quarter to a third of the width, so there is space for the world, a creature, a run-up. A 60 x 60 grid suits most scenes.
 - **A place, not a void.** Every scene has an environment in two or three depth layers (far, middle, near), each layer darker or more muted the farther it is. A mountain has a sky, ridges and snow underfoot; a kitchen has a counter, a wall and a window. The ground has texture pixels, not one flat line.
 - **One light.** Pick the scene's light (sunset, lava, a spell, a lamp, snow glare) and tint the palette towards it. A strong source rims Clawd's facing edge (`lit`) and casts a soft glow.
 - **Never still.** Something ambient moves in every frame: snow, embers, steam, drifting clouds, water shimmer, a flickering flame. While Clawd waits it breathes (a squash every second or so) and blinks every two to four seconds.
 - **Every action has three parts.** Anticipation (squash, pull back, a glance), the action, then follow-through (overshoot and settle, a wobble, dust). This applies to props too: a flipped pancake squashes on landing, a sprout overshoots when it grows, a rod bends under a pull.
 - **Secondary motion.** Things attached to Clawd or the scene react: a hat bobs a pixel after a landing, a flag flutters, a parachute sways, a cape trails.
 - **The payoff hits.** The biggest moment gets everything: a one-frame white or color flash, a one-pixel camera shake, a burst of particles, a color change in the scene, Clawd's happy eyes and a celebration. Nothing else in the video is as loud.
+- **Every sprite is drawn with care, not just Clawd.** A creature or prop gets the same craft: a strong silhouette, three tones per material (highlight, base, shadow) lit from the scene's light, a darker outline where it meets a similar background, an eye that reads, and its own idle motion (breathing, blinking, a wing or tail that moves). A dragon should look like it belongs in a good game, not like a placeholder.
 - **Readable at a glance.** Clawd's silhouette stays clear against the background (no orange Clawd on orange lava without a dark outline layer behind it). One focal action at a time. Each tile reads as a story from four stills.
 - **No dead air.** Something story-related happens every second and a half. The calm hold at the end is about one second, not three.
 - **Comedy from timing.** Hold a beat before the surprise (a pause, a look at the viewer), then cut fast. A small failure before the win (the pancake lands on Clawd's head first) makes the win land.
