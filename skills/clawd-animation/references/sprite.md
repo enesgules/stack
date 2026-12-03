@@ -21,7 +21,7 @@ This is the Clawd of the Claude app's side animations: a block seen from the fro
 - Body front: 12 x 11 at (0, 0). Side: 4 x 11 at (12, 0).
 - Eyes: 2 x 2 at (0, 3) and (8, 3). The left eye sits on the front edge; that edge is what makes it read as 3/4 view.
 - Arm (rest): sticks out to the left, (-4, 5) 4 x 2 in shade over (-4, 7) 4 x 3 in front color.
-- Far arm: Clawd has two arms (the terminal logo shows both). The far one sticks out of the shaded side, behind the body: 3 x 3 at (16, 6) in `#9A4E34`, drawn before the body. It rises with the near arm for `up` and rests during taps.
+- Far arm: Clawd has two arms (the terminal logo shows both). The far one sticks out of the shaded side, behind the body: 3 x 3 at (16, 6) in `#9A4E34`, drawn before the body. It rises with the near arm for `up`, then it is 1 wide and a pixel shorter than the near arm, because it is farther away; drawn as thick as the near arm it reads as a club. It rests during taps.
 - Legs: four, 2 wide and 3 tall, at x = 1, 5, 9, 13 from y = 11. Front two in front color, back two in shade. Straight is the default.
 
 The Claude Code terminal logo (`▐▛███▜▌ / ▝▜█████▛▘ / ▘▘ ▝▝`) is the front view; use it only when the user wants Clawd facing the camera. Each quarter block is one unit wide and two tall.

@@ -20,6 +20,8 @@ Run at least two passes. Stop only when a pass finds nothing above a nit. A pass
 - **Secondary motion.** Things attached to Clawd or the scene react: a hat bobs a pixel after a landing, a flag flutters, a parachute sways, a cape trails.
 - **The payoff hits.** The biggest moment gets everything: a one-frame white or color flash, a one-pixel camera shake, a burst of particles, a color change in the scene, Clawd's happy eyes and a celebration. Nothing else in the video is as loud.
 - **Every sprite is drawn with care, not just Clawd.** A creature or prop gets the same craft: a strong silhouette, three tones per material (highlight, base, shadow) lit from the scene's light, a darker outline where it meets a similar background, an eye that reads, and its own idle motion (breathing, blinking, a wing or tail that moves). A dragon should look like it belongs in a good game, not like a placeholder.
+- **Draw from a reference.** Before drawing any animal, creature or real object (a dragon, a horse, a clock, a pan, a pine tree, a parachute), find pixel art or photos of it on the web, look at them enlarged, and copy the structure: a dragon has an S-curved neck rising from the shoulders, a long snout, bent legs and bat wings joined at the shoulders; a horse has a long head angled down, a neck rising from the chest, thin legs with knees; a clock is round with a rim, markers and two hands. Drawn from memory they come out as boxes.
+- **Nothing unnatural.** Look at every image as a stranger would and name what looks off: a prop that floats instead of sitting in a hand, a tree drawn upside down, snow that reads as gravel, a line as thick as a pole, an emblem or crest painted on Clawd's body, a glow that washes out Clawd's colors, an outline left where a filled shape belongs, a thing that appears or vanishes with no cause, an ending the viewer can't follow.
 - **Readable at a glance.** Clawd's silhouette stays clear against the background (no orange Clawd on orange lava without a dark outline layer behind it). One focal action at a time. Each tile reads as a story from four stills.
 - **No dead air.** Something story-related happens every second and a half. The calm hold at the end is about one second, not three.
 - **Comedy from timing.** Hold a beat before the surprise (a pause, a look at the viewer), then cut fast. A small failure before the win (the pancake lands on Clawd's head first) makes the win land.
@@ -31,6 +33,6 @@ Clawd works best in small, familiar situations with one prop and one surprise. W
 
 - **Everyday**: coding until the tests pass, coffee wake-up, a pancake flip, watering a plant that shoots up, fishing, a rainy walk with an umbrella, laundry, reading under a lamp.
 - **Adventure**: an Everest summit in a blizzard, skydiving, roasting a marshmallow on a volcano, surfing at sunset, a spacewalk, deep-sea diving.
-- **Fantasy**: a wizard duel with a dragon, a knight with a sword and shield, a treasure chest that bites.
+- **Fantasy**: a wizard duel with a dragon, a knight riding a horse, a treasure chest that bites.
 
 Costumes are hats and held props on the same sprite, never a redraw of Clawd.

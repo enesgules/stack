@@ -13,7 +13,7 @@ Clawd is Anthropic's mascot and trademark. Before the video is posted from a com
 
 If the user has no story yet, offer ideas from [references/polish.md](references/polish.md#ideas). One beat per line, each with its purpose: **entrance** (Clawd arrives), **surprise** (the prop arrives, Clawd reacts), **interaction** (three or fewer taps, each with a visible result), **payoff** (success state, celebration), **settle** (a calm hold, then the loop fade). Name the product moment the payoff shows. Show the user the beats before building; done when they agree.
 
-For several scenes in one video (a grid for a launch post), play each scene's best stretch full screen with its own sound, then snap it into its grid cell, and end on the full grid with only the music and the center tile's sound. All the scenes at once with sound is noise.
+For several scenes in one video (a grid for a launch post), play each scene's best stretch full screen with its own sound, one at a time, each dissolving into the next in pixel blocks so nothing else shows underneath. The last one shrinks into its cell over the finished grid, which holds with only the music and the center tile's sound, then dissolves into the first scene so the video loops. All the scenes at once with sound is noise.
 
 ## 2. Set up the project
 

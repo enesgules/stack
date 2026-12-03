@@ -217,11 +217,12 @@ const Clawd: React.FC<{ pose: Pose }> = ({ pose }) => {
         );
       })}
 
-      {/* Far arm: behind the body, out of the shaded side. Raised together with the near arm. */}
+      {/* Far arm: behind the body, out of the shaded side. Raised together with the near arm,
+          thinner and a pixel shorter than the near arm because it is farther away. */}
       {pose.arm === "up" ? (
         <>
           <Px x={16} y={top + 2} h={3} c={FAR} />
-          <Px x={17} y={top - 2} w={2} h={5} c={FAR} />
+          <Px x={17} y={top - 1} h={4} c={FAR} />
         </>
       ) : (
         <Px x={16} y={top + 6} w={3} h={3} c={FAR} />
