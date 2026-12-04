@@ -84,7 +84,7 @@ These are the prompts from his notes in Show Me Your Stack S2E1 (September 10, 2
 
 Go through the diff and cut anything that leaves net less code.
 
-- An over-defensive validation the code ahead already asserts, or that only leads to an error downstream that is already acceptable.
+- An over-defensive validation that the code ahead already asserts, or that only leads to an error downstream that is already acceptable.
 - An overly generalized function, or a small one-time-use helper.
 - A test that repeats another test, or that is not valuable enough. A test at a second layer that fails without the fix stays.
 

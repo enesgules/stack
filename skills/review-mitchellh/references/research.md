@@ -1,6 +1,6 @@
 # Mitchell Hashimoto (mitchellh): code-review research
 
-Research date: 2026-10-30, refreshed 2026-11-26 (see that section). Working prompts added 2026-12-04 (see the last section). Weighting: 2025-11-26 to 2026-11-26 highest.
+Research date: 2026-10-30, refreshed 2026-11-26 (see Update 2026-11-26). Working prompts added 2026-12-04 (see the last section). Weighting: 2025-11-26 to 2026-11-26 highest.
 Main corpus: about 90 ghostty-org/ghostty PRs he reviewed in the first pass, plus 533 comments and review bodies on 424 PRs (2025-11-26 to 2026-11-25) in the refresh (reviews, inline comments, conversation comments, pulled with `gh api`), his own recent PR bodies, the contribution docs he wrote, his blog, and HN comments.
 Every quote below is verbatim (I kept original typos such as "its", "lets", "draggign"). Inline links point to the exact review or comment. "Inference" marks my own reading.
 
