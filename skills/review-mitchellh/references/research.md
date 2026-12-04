@@ -1,6 +1,6 @@
 # Mitchell Hashimoto (mitchellh): code-review research
 
-Research date: 2026-10-30, refreshed 2026-11-26 (see the last section). Weighting: 2025-11-26 to 2026-11-26 highest.
+Research date: 2026-10-30, refreshed 2026-11-26 (see that section). Working prompts added 2026-12-04 (see the last section). Weighting: 2025-11-26 to 2026-11-26 highest.
 Main corpus: about 90 ghostty-org/ghostty PRs he reviewed in the first pass, plus 533 comments and review bodies on 424 PRs (2025-11-26 to 2026-11-25) in the refresh (reviews, inline comments, conversation comments, pulled with `gh api`), his own recent PR bodies, the contribution docs he wrote, his blog, and HN comments.
 Every quote below is verbatim (I kept original typos such as "its", "lets", "draggign"). Inline links point to the exact review or comment. "Inference" marks my own reading.
 
@@ -390,3 +390,25 @@ Changes of mind and limits found in the refresh:
 - Nothing in the last year contradicts a standard in SKILL.md. The rule that a public surface is a commitment moved to the Armin seat on 2026-10-30 (lane decision, not a change of mind).
 
 Replay 2026-11-26 (blind runs of SKILL.md on his real reviews; scores in the refresh report): ghostty#14483, #12386, #13333 (training), #11557, #13265 (held out). Misses that drove edits: reuse of an existing type and its iterators, one-use test helpers, a link to the reference implementation, a generic name for a special case, and unclear comments.
+
+---
+
+## Update 2026-12-04: working prompts (Show Me Your Stack S2E1)
+
+Source: his notes, on screen in Show Me Your Stack S2E1, dated September 10, 2026. The frame is in a post by @andreistoica_ ([status](https://x.com/andreistoica_/status/2128243540950163620)). Verbatim, including his spelling. Checked against that frame. A text cursor sits on the "n" in "handoff", so the word can look like "hai|doff". The heading is "Handoffs:", and the word is one word. "overdefensive" and "emdashes" are single words. "Lets" and "its" have no apostrophe. "acceptable" is the word in "acceptable errors". SKILL.md follows these notes and says "the repo's language" where the note says "idiomatic Go".
+
+Simplification:
+
+> Now do a pass through this diff and look for any simplification opportunities (result in net less code). We want to avoid overdefensive validations that are already asserted ahead of time or result in acceptable errors downstream. We want to avoid overly generalized functions or small one-time-use helpers. We want to avoid tests that are redundant or not valuable enough. There may be none. If so, just say so.
+
+Incremental commits:
+
+> Break this work down into incremental commits on top of each other. We don't want anything too small, but we don't want one mega commit either. We want to prioritize each commit shipping incremental work that is reviewable.
+
+API:
+
+> Lets do an API and documentation pass (inline) on all of this diff. Make sure its documented in idiomatic fashion, as if this were going to be released as public developer documentation. We want high quality, readable, well explained, not complicated documentation. Avoid emdashes, overuse of semicolons, jargon, etc. We also want to make sure any new/changed variable, function, class, etc. names are idiomatic Go.
+
+Handoffs:
+
+> This plan sounds good. Make me a handoff prompt for another highly capable, trusted agent to work on as a markdown artifact. I'll copy and paste it myself. Don't be overly defensive, trust the agent.
