@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/cover.png" alt="stack" width="100%"></p>
+
 # stack
 
 My AI agent setup: global rules and the skills I wrote, symlinked into Claude Code and Codex. Terminal config is in [dotfiles](https://github.com/enesgules/dotfiles).
