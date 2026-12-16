@@ -2,12 +2,20 @@
 # Symlink this repo into place for Claude Code and Codex. Safe to re-run.
 set -e
 D="$(cd "$(dirname "$0")" && pwd)"
-mkdir -p ~/.claude/skills ~/.codex ~/.agents
+mkdir -p ~/.claude/skills ~/.codex ~/.agents/skills
 
 ln -sfn "$D/AGENTS.md" ~/.claude/CLAUDE.md
 ln -sfn "$D/AGENTS.md" ~/.codex/AGENTS.md
 for s in "$D"/skills/*/; do
-  s="${s%/}"; rm -rf ~/.claude/skills/"$(basename "$s")"; ln -sfn "$s" ~/.claude/skills/
+  s="${s%/}"
+  for dir in ~/.agents/skills ~/.claude/skills; do
+    dest="$dir/${s##*/}"
+    if [ -e "$dest" ] && [ ! -L "$dest" ]; then
+      echo "Move $dest aside before linking $s" >&2
+      exit 1
+    fi
+    ln -sfn "$s" "$dest"
+  done
 done
 ln -sfn "$D/skill-lock.json" ~/.agents/.skill-lock.json
 
