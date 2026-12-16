@@ -1,52 +1,57 @@
 ---
 name: clawd-animation
-description: "Make short animated videos of Clawd, the Claude Code pixel mascot, with Remotion: a tweet, launch clip or demo where Clawd walks, reacts and uses a pixel prop (a phone, a laptop, a terminal), with sound. Use when asked for a Clawd or Claude mascot animation, or a pixel-art product video in that style."
+description: "Animate Clawd, the Claude Code pixel mascot, in Remotion. Use for Claude mascot animations, pixel-art product demos, launch clips, and loops where a cursor picks Clawd up and Clawd returns by toss, parachute, or jetpack."
 ---
 
 # Clawd animation
 
-Build a 10 to 12 second, 1080 x 1080 Remotion video in which Clawd does one small story with a prop, drawn entirely in pixels, with a restrained soundtrack. [`example/`](example/) is a finished one (Clawd finds a phone, taps through an app, celebrates); start from it.
+Choose the example that matches who starts the action. If the user provides footage, study the silhouette, contact points, and timing before drawing. Keep personal details from the recording out of reusable assets.
+
+- **The cursor moves Clawd.** Start with [ClawdDrop](example/src/ClawdDrop.tsx) and follow [Drag and release](references/drag.md). Use the flat, front-facing sprite on a quiet ledge. A single grab and return can be the whole loop.
+- **Clawd acts on the world.** Start with [ClawdPhone](example/src/ClawdPhone.tsx). Use the shaded three-quarter sprite for reaching and tapping. A 10–12 second, 1080 × 1080 clip with restrained sound works well for a launch post.
 
 Clawd is Anthropic's mascot and trademark. Before the video is posted from a company account, tell the user to check that use with whoever owns brand decisions.
 
-## 1. Write the story
+## 1. Plan the beats
 
-If the user has no story yet, offer ideas from [references/polish.md](references/polish.md#ideas). One beat per line, each with its purpose: **entrance** (Clawd arrives), **surprise** (the prop arrives, Clawd reacts), **interaction** (three or fewer taps, each with a visible result), **payoff** (success state, celebration), **settle** (a calm hold, then the loop fade). Name the product moment the payoff shows. Show the user the beats before building; done when they agree.
+For a drag, mark the resting spot, pickup, release point, return path, and landing. Choose a return that makes sense from that height and distance.
 
-For several scenes in one video (a grid for a launch post), play each scene's best stretch full screen with its own sound, one at a time, each dissolving into the next in pixel blocks so nothing else shows underneath. The last one shrinks into its cell over the finished grid, which holds with only the music and the center tile's sound, then dissolves into the first scene so the video loops. All the scenes at once with sound is noise.
+For a prop story, offer [story ideas](references/polish.md#ideas) if needed. Clawd arrives, notices a surprise, interacts with the prop, celebrates, and settles. Show a visible result for each tap and keep to three taps or fewer. Name the product moment the payoff shows. Show the user one beat per line and agree on the story before building.
+
+For a grid, play each scene's best stretch full screen with its own sound. Dissolve one into the next in pixel blocks. Shrink the last scene into its cell over the finished grid. Hold with only the music and the center tile's sound, then dissolve back into the first scene.
 
 ## 2. Set up the project
 
-Load the `remotion-best-practices` skill. Scaffold with `npx create-video@latest --yes --blank --no-tailwind <name>` beside (not inside) other repos, and add `@remotion/media` with `npx remotion add @remotion/media`. Copy `example/src/*` and `example/scripts/make-sfx.py` in, then replace the story in `src/timeline.ts` and the scene components. Done when `npx tsc --noEmit` passes and a still renders.
+Load the `remotion-best-practices` skill. Use the existing Remotion project when available. For a new project, run `npx create-video@latest --yes --blank --no-tailwind <name>` beside other repos.
+
+Copy the contents of [example/src](example/src/) into the blank project's `src/`. [Root.tsx](example/src/Root.tsx) registers both examples. Run `npx remotion add @remotion/media` for the phone imports. For the phone story, copy [make-sfx.py](example/scripts/make-sfx.py) into `scripts/` and run `python3 scripts/make-sfx.py` to generate its audio. Run `npx tsc --noEmit` and check a still.
 
 ## 3. Draw and animate
 
-Follow [references/sprite.md](references/sprite.md) for Clawd's sprite, colors and poses, and [references/motion.md](references/motion.md) for the stage, props and motion rules. Every timing lives in `src/timeline.ts`, the single source of truth for picture and sound.
+Use the [sprite guide](references/sprite.md) and keep beat times in [timeline.ts](example/src/timeline.ts). The examples use different frame rates. For the drag, move the cursor and Clawd together at 60 fps and change poses at 12 fps. For a prop story, follow [Stage, props, and motion](references/motion.md).
 
-Check by eye, not by reasoning about code: render the whole sequence once and tile key frames into a contact sheet.
+## 4. Check the motion
+
+Inspect the full sequence and a contact sheet of key frames. Replace `<Comp>` with the composition ID and `<skill>` with this skill's directory.
 
     npx remotion render <Comp> /tmp/seq --sequence --image-format=png
-    python3 <skill>/scripts/contact-sheet.py /tmp/sheet.png --cols 6 --scale 3 /tmp/seq/element-0{10,40,72}.png ...
+    python3 <skill>/scripts/contact-sheet.py /tmp/sheet.png --cols 4 --scale 4 /tmp/seq/element-{010,040,072,105}.png
 
-Two renders of the same project at once crash Remotion's bundler cache ("State lock mismatch"); pass `--bundle-cache=false` to each when rendering in parallel.
+Include a frame per beat and both sides of every contact. Check the extremes for clipping. For a drag, use the [landing checks](references/drag.md#check-the-loop). For a prop story, run the [polish passes](references/polish.md). Correct the weakest moments and inspect the new frames.
 
-Pick one frame per beat plus every transition (landing, each tap, the payoff). Done when every beat reads in its still, nothing clips the frame edge, and no sprite overlaps another by accident.
+Two renders of the same project can collide in Remotion's bundler cache (`State lock mismatch`). Pass `--bundle-cache=false` to each when rendering in parallel.
 
-## 4. Polish
+## 5. Add sound when it serves the scene
 
-Follow [references/polish.md](references/polish.md): run polish passes (contact sheets, the five weakest moments, fix, render again) until a pass finds nothing above a nit, at least two passes. Done when every point of its bar holds in the frames.
-
-## 5. Add sound
-
-Follow [references/sound.md](references/sound.md). Generate the sounds with `python3 scripts/make-sfx.py`, place cues in `src/Sounds.tsx`, then measure:
+The drag example loops silently. If the user wants sound, try a quiet pat at contact. For a scored story, follow [Sound](references/sound.md). Place cues in `src/Sounds.tsx` and measure the mix.
 
     npx remotion render <Comp> /tmp/audio.wav --codec=wav
     python3 <skill>/scripts/levels.py /tmp/audio.wav
 
-Done when the peak is between -1 and -3 dBFS, the music bed sits 15 to 20 dB under the effects, and every cue sits on the frame its action first appears.
+Aim for a peak between -3 and -1 dBFS. Keep the music bed 15 to 20 dB under the effects and align each cue with the first frame of its action.
 
 ## 6. Deliver
 
     npx remotion render <Comp> out/<name>.mp4 --codec=h264 --crf=16
 
-Open it, and on macOS put it on the clipboard for pasting into X: `osascript -e 'set the clipboard to (POSIX file "<absolute path>")'`. Tell the user that X autoplays muted and uses the first frame as the preview, so the first frame should already show Clawd and the brand.
+Open the result. For a post on X, check that the first frame reads as a preview and the story works muted. To put the video on the macOS clipboard for pasting into X, use `osascript -e 'set the clipboard to (POSIX file "<absolute path>")'`.

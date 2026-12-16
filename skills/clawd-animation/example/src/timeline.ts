@@ -1,4 +1,4 @@
-// Timeline, in frames at 30fps. Shared by the picture and the sound.
+// ClawdPhone, in frames at 30 fps. Shared by the picture and the sound.
 
 export const WALK_IN_END = 28;
 export const DROP_SHADOW = 52;
@@ -38,3 +38,20 @@ export const CLAWD_STARTLED_X = 45;
 export const CLAWD_REST_X = 37;
 // Clawd tiptoes one grid pixel per pose (2.5 frames).
 export const APPROACH_END = APPROACH + (CLAWD_STARTLED_X - CLAWD_REST_X) * 2.5;
+
+// ClawdDrop, in frames at 60 fps. Each release point is the center of the feet.
+export type Drop = {
+  kind: "toss" | "parachute" | "jets";
+  start: number;
+  release: number;
+  land: number;
+  x: number;
+  y: number;
+};
+
+export const DROPS: Drop[] = [
+  { kind: "toss", start: 0, release: 80, land: 105, x: 70, y: 60 },
+  { kind: "parachute", start: 160, release: 255, land: 325, x: 103, y: 45 },
+  { kind: "jets", start: 390, release: 475, land: 580, x: 158, y: 105 },
+];
+export const DROP_DURATION = DROPS[DROPS.length - 1].land + 60;

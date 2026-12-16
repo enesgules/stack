@@ -15,7 +15,7 @@ The picture is playful; the sound is not. Cartoon effects (slide whistles, boing
 
 ## Timing
 
-Put every cue in `src/Sounds.tsx`, computed from `src/timeline.ts`, so moving a beat moves its sound. A sound lands on the first video frame that shows its action. For anything on Clawd's 12fps clock, that is `Math.ceil(Math.ceil(t / 2.5) * 2.5)`: the `onPose` helper in the example. Footsteps fall on every other walk tick (5 frames apart).
+Put every cue in `src/Sounds.tsx`, computed from `src/timeline.ts`, so moving a beat moves its sound. A sound lands on the first video frame that shows its action. The phone example's `onPose` helper rounds to the next visible pose at 30 fps. Footsteps fall on every other walk tick (5 frames apart). The 60 fps drag example is silent by default. For an optional landing sound, use each drop's `land` frame directly.
 
 ## Levels
 
