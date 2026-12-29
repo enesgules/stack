@@ -13,6 +13,11 @@
 - When an action is blocked (limits, credits, permissions), show an inline message with the numbers and the next step, not only a toast or a disabled button.
 - In interfaces, say less. Do not repeat information that is already on screen.
 
+# Browsers
+
+- When you drive a browser yourself, to check a page, take screenshots or measure a layout, use [Aside](https://aside.com): run `aside guide repl`, then `aside repl`. It has a Playwright-style API and sets any window size.
+- Do not install Playwright or Chrome for Testing for this work. Aside is Chromium only, so use Playwright to check WebKit or Firefox. A project's own test suites and CI keep their browsers.
+
 # Pull requests
 
 - After opening a pull request, turn on Auto-fix for it without asking, where the app offers it.
